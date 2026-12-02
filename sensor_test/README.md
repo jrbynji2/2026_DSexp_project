@@ -10,6 +10,7 @@
 | `motor_test/` | `motor_test_top` | 진동모터 구동 |
 | `log_test/` | `log_test_top` | 뇌파+심박 데이터를 노트북에 CSV로 기록 |
 | `tgam_bluetooth/` | (FPGA 없음) | TGAM 키트 블루투스 모듈로 노트북에서 직접 뇌파 확인 |
+| `tgam_zynq/` | `tgam_zynq_top` | **다른 보드(ALINX AXU2CGA/B, xczu2cg-sfvc784-1-e)**: TGAM 출력 속도가 9600인지 57600인지 LED로 진단 |
 
 ---
 
@@ -150,3 +151,24 @@ python tgam_bluetooth.py --test        # 파서 자체 점검
 - 화면 열: `poor att med raw/s chk_err`. 정상이면 raw/s가 약 512이고, 전극을 착용하면 poor가 200 → 0으로 내려간 뒤 몇 초 후 att·med가 나옵니다.
 - 바이트가 아예 안 오면 포트(Outgoing인지)·전원·페어링을, chk_err만 늘면 모듈의 내부 baud가 57600인지 확인합니다.
 - 저장: `tgam_bluetooth/logs/<날짜_시각>/eeg.csv` (pc_time, poor, att, med, 8개 대역), `--raw`면 `raw.csv`
+
+## tgam_zynq: TGAM 출력 진단 (ALINX AXU2CGA/B 보드)
+한백 보드가 아니라 **ALINX AXU2CGA/B**(파트 `xczu2cg-sfvc784-1-e`)용입니다. 핀은 `HandS/SoC_seminar/AXU2CGAB_User_Manual.pdf`에서 가져왔습니다.
+PS(ARM)는 쓰지 않고 PL만 사용하므로 Block Design이나 Vitis가 필요 없습니다. Vivado 프로젝트에 `tgam_zynq_top.v`, `uart_rx.v`, `tgam_parser.v`, `tgam_zynq.xdc`를 넣고 bit를 만들어 JTAG로 올리면 됩니다.
+
+연결 (TGAM 전원은 배터리를 그대로 씁니다):
+- TGAM T → J15 **3번** 핀 (A11, 3.3V bank)
+- TGAM GND(−) → J15 **1번** 핀 (GND)
+- J15 1번 핀 위치(매뉴얼 29쪽 배치도의 네모 패드): 보드를 이더넷·USB 잭이 오른쪽으로 오게 놓으면 아래쪽 헤더의 **오른쪽 끝, 보드 안쪽 줄**. 2번(5V)은 그 바로 바깥쪽, 3번은 1번 왼쪽 옆. 연결 전에 1–2번 사이 5V를 멀티미터로 확인하세요.
+- J12나 다른 핀에 연결하지 마세요. 보드의 5V(J15 2번)를 TGAM에 연결하면 안 됩니다.
+
+| LED | 켜지는 조건 | 의미 |
+|---|---|---|
+| LED1 | T 선의 신호가 변함 (0.2초 유지) | TGAM이 무언가를 출력함 |
+| LED2 | 9600으로 체크섬이 맞는 패킷 수신 (1.5초 유지) | TGAM이 **9600 모드** |
+| LED3 | 57600으로 체크섬이 맞는 패킷 수신 (1.5초 유지) | TGAM이 **57600 모드** |
+| LED4 | 1초마다 깜빡임 | 회로가 동작 중 |
+
+판정: LED1이 꺼져 있으면 TGAM이 출력하지 않는 것(불량). LED2가 깜빡이면 9600 모드입니다.
+LED 극성은 매뉴얼에 없습니다. TGAM을 연결하기 전에 LED1~3이 보이는 상태를 "꺼짐"으로 보세요.
+시뮬레이션: `tb_tgam_zynq.v` (9600 패킷이면 LED2만, 57600 패킷이면 LED3가 켜지는지 확인)
