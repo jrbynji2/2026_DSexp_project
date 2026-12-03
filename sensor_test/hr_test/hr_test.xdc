@@ -10,6 +10,12 @@ set_property -dict {PACKAGE_PIN AB21 IOSTANDARD LVCMOS33} [get_ports hr_sig]
 ## 3.3V 배선일 때 센서 VCC -> J6 7번 핀 (EXT4). 최대 구동전류 16mA로 설정
 set_property -dict {PACKAGE_PIN AA20 IOSTANDARD LVCMOS33 DRIVE 16} [get_ports hr_vcc]
 
+## DIPSW1~4 = 불응기 설정 (올리면 1)
+set_property -dict {PACKAGE_PIN AB3 IOSTANDARD LVCMOS33} [get_ports {dip[0]}]
+set_property -dict {PACKAGE_PIN AB4 IOSTANDARD LVCMOS33} [get_ports {dip[1]}]
+set_property -dict {PACKAGE_PIN Y4  IOSTANDARD LVCMOS33} [get_ports {dip[2]}]
+set_property -dict {PACKAGE_PIN Y5  IOSTANDARD LVCMOS33} [get_ports {dip[3]}]
+
 ## LED1~3
 set_property -dict {PACKAGE_PIN U5 IOSTANDARD LVCMOS33} [get_ports {led[0]}]
 set_property -dict {PACKAGE_PIN V1 IOSTANDARD LVCMOS33} [get_ports {led[1]}]

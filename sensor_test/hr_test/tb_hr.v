@@ -9,7 +9,7 @@ module tb_hr;
     integer n_beat = 0, fails = 0;
 
     tick_gen #(.CLK_PER_MS(10)) U_TICK (.clk(clk), .tick(tick_ms));
-    pulse_in U_PULSE (.clk(clk), .tick_ms(tick_ms), .sig(sig), .level(level),
+    pulse_in U_PULSE (.clk(clk), .tick_ms(tick_ms), .sig(sig), .refract_ms(12'd300), .level(level),
                       .beat(beat), .interval_ms(interval_ms), .idle(idle));
     bpm_calc U_BPM (.clk(clk), .beat(beat), .interval_ms(interval_ms), .idle(idle), .bpm(bpm));
     always @(posedge clk) n_beat <= n_beat + beat;

@@ -2,7 +2,7 @@
 // hr_test_top의 7-Segment 숫자 변환 확인: BPM 0~255, 간격 0~4095 전부
 module tb_hr_top;
     integer i, bad = 0;
-    hr_test_top U (.clk(1'b0), .hr_sig(1'b0), .hr_vcc(), .seg_com(), .seg_data(), .led());
+    hr_test_top U (.clk(1'b0), .hr_sig(1'b0), .dip(4'd0), .hr_vcc(), .seg_com(), .seg_data(), .led());
     initial begin
         for (i = 0; i < 4096; i = i + 1) begin
             force U.bpm = i % 256;
