@@ -27,11 +27,12 @@ module decision #(
     output wire        lie,
     output wire        valid // 기준 데이터가 있음
 );
+    // 기준 샘플 및 현재 측정값 유효성 확인
     wire use_b = (b_bpm_n != 0) && (bpm != 0);
     wire use_a = (b_att_n != 0) && (att != 0) && eeg_ok;
     wire use_m = (b_med_n != 0) && (med != 0) && eeg_ok;
-    //해당 패킷이 사용 가능한지 여부
 
+    // 기준 평균과의 비교를 위한 샘플 수 교차 곱셈
     wire [17:0] b_cur = bpm * b_bpm_n, b_d = MARGIN_BPM * b_bpm_n;
     wire [17:0] a_cur = att * b_att_n, a_d = MARGIN_ATT * b_att_n;
     wire [17:0] m_cur = med * b_med_n, m_d = MARGIN_MED * b_med_n;
