@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1180" viewBox="0 0 2000 1180" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1 L10 5 L0 9 Z" fill="#111"/></marker></defs>
+<rect width="2000" height="1180" fill="#fff"/>
+<rect x="200" y="80" width="180" height="100" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M200 90 L211 97 L200 104" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="220" y="104" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">tick_gen.v</text>
+<text x="220" y="132" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">1ms마다 펄스 생성</text>
+<text x="220" y="152" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">(tick_ms → 공통)</text>
+<rect x="40" y="262" width="100" height="76" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<text x="90.0" y="289.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Start</text>
+<text x="90.0" y="311.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Button</text>
+<rect x="200" y="255" width="180" height="90" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M200 265 L211 272 L200 279" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="220" y="279" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">btn_pulse.v</text>
+<text x="220" y="307" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">누른 순간 펄스</text>
+<rect x="40" y="377" width="100" height="76" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<text x="90.0" y="404.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Reset</text>
+<text x="90.0" y="426.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Button</text>
+<rect x="200" y="370" width="180" height="90" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M200 380 L211 387 L200 394" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="220" y="394" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">btn_pulse.v</text>
+<text x="220" y="422" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">누른 순간 펄스</text>
+<path d="M140 300 L198 300" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="169" y="292" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">btn</text>
+<path d="M140 415 L198 415" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="169" y="407" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">btn</text>
+<rect x="40" y="545" width="100" height="80" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<text x="90.0" y="574.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">심박</text>
+<text x="90.0" y="596.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">센서</text>
+<rect x="200" y="520" width="180" height="130" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M200 530 L211 537 L200 544" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="220" y="544" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">pulse_in.v</text>
+<text x="220" y="572" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">박동 검출</text>
+<text x="220" y="592" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">노이즈 제거</text>
+<text x="220" y="612" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">박동 간격 측정</text>
+<path d="M140 585 L198 585" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="169" y="577" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">sig</text>
+<rect x="510" y="520" width="180" height="130" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M510 530 L521 537 L510 544" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="530" y="544" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">bpm_calc.v</text>
+<text x="530" y="572" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">60000 / 간격</text>
+<text x="530" y="592" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">→ BPM</text>
+<path d="M380 560 L508 560" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="440" y="554" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">beat</text>
+<path d="M380 590 L508 590" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="430" y="584" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">interval_ms</text>
+<path d="M380 620 L508 620" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="440" y="614" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">idle</text>
+<line x1="486" y1="597" x2="498" y2="583" stroke="#111" stroke-width="1.3"/>
+<text x="495" y="579" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">12</text>
+<rect x="40" y="725" width="100" height="80" fill="#fff" stroke="#c62828" stroke-width="2.2"/>
+<text x="90.0" y="754.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">뇌파</text>
+<text x="90.0" y="776.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">센서</text>
+<rect x="200" y="700" width="180" height="130" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M200 710 L211 717 L200 724" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="220" y="724" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">uart_rx.v</text>
+<text x="220" y="752" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">57600 bps</text>
+<text x="220" y="772" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">UART 수신</text>
+<path d="M140 765 L198 765" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="169" y="757" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">rx</text>
+<rect x="510" y="700" width="180" height="200" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M510 710 L521 717 L510 724" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="530" y="724" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">tgam_parser.v</text>
+<text x="530" y="752" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">ThinkGear</text>
+<text x="530" y="772" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">패킷 해석</text>
+<path d="M380 745 L508 745" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="435" y="739" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">data</text>
+<line x1="486" y1="752" x2="498" y2="738" stroke="#111" stroke-width="1.3"/>
+<text x="495" y="734" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">8</text>
+<path d="M380 785 L508 785" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="440" y="779" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">valid</text>
+<path d="M780 560 L780 930" fill="none" stroke="#111" stroke-width="3"/>
+<path d="M690 585 L780 585" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="722" y="577" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">bpm</text>
+<line x1="758" y1="592" x2="770" y2="578" stroke="#111" stroke-width="1.3"/>
+<text x="767" y="574" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">8</text>
+<path d="M690 800 L780 800" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="728" y="792" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">att, med</text>
+<line x1="760" y1="807" x2="772" y2="793" stroke="#111" stroke-width="1.3"/>
+<text x="769" y="789" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">8</text>
+<rect x="860" y="200" width="200" height="240" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M860 210 L871 217 L860 224" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="880" y="224" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">main_fsm.v</text>
+<text x="880" y="252" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">6단계 진행</text>
+<text x="880" y="272" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">측정 시간 카운트</text>
+<text x="880" y="292" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">1초 펄스</text>
+<rect x="860" y="540" width="200" height="180" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M860 550 L871 557 L860 564" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="880" y="564" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">decision.v</text>
+<text x="880" y="592" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">1초마다 점수 ±3</text>
+<text x="880" y="612" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">거짓 / 진실 판정</text>
+<rect x="860" y="800" width="200" height="180" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M860 810 L871 817 L860 824" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="880" y="824" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">feature_accum.v</text>
+<text x="880" y="852" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">기준 구간</text>
+<text x="880" y="872" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">합·개수 누적</text>
+<path d="M380 300 L858 300" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="620" y="292" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">start</text>
+<path d="M380 415 L858 415" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="620" y="407" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#222">reset</text>
+<path d="M780 630 L858 630" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="780" cy="630" r="3.6" fill="#111"/>
+<path d="M780 890 L858 890" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="780" cy="890" r="3.6" fill="#111"/>
+<path d="M935 440 L935 538" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="925" y="478" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">clear</text>
+<text x="925" y="496" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">en</text>
+<text x="925" y="514" text-anchor="end" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">sec_tick</text>
+<path d="M985 540 L985 442" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="995" y="496" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">hit</text>
+<path d="M960 800 L960 722" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="972" y="756" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">sum, n ×3</text>
+<path d="M1180 180 L1180 1060" fill="none" stroke="#111" stroke-width="3"/>
+<path d="M1060 320 L1180 320" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="1120" y="292" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">state</text>
+<text x="1120" y="310" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">sec_left</text>
+<path d="M1060 630 L1180 630" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="1120" y="602" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">lie, valid</text>
+<text x="1120" y="620" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#222">score</text>
+<rect x="1300" y="200" width="180" height="120" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1300 210 L1311 217 L1300 224" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="1320" y="224" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">seg8_driver.v</text>
+<text x="1320" y="252" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">8자리 스캔</text>
+<rect x="1300" y="370" width="180" height="130" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1300 380 L1311 387 L1300 394" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="1320" y="394" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">tft_display.v</text>
+<text x="1320" y="422" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">점수 그래프</text>
+<text x="1320" y="442" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">Att/Med, BPM 표시</text>
+<rect x="1300" y="545" width="180" height="130" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1312" y="569" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">lcd_msg.v</text>
+<text x="1312" y="597" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">단계별</text>
+<text x="1312" y="617" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">안내 문구 생성</text>
+<rect x="1300" y="760" width="180" height="120" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="1312" y="784" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">rgb_led.v</text>
+<text x="1312" y="812" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">단계·결과 색</text>
+<rect x="1300" y="930" width="180" height="130" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1300 940 L1311 947 L1300 954" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="1320" y="954" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">alert.v</text>
+<text x="1320" y="982" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">go 신호에 맞춰</text>
+<text x="1320" y="1002" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">소리·진동 출력</text>
+<path d="M1180 260 L1298 260" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1180" cy="260" r="3.6" fill="#111"/>
+<path d="M1180 435 L1298 435" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1180" cy="435" r="3.6" fill="#111"/>
+<path d="M1180 610 L1298 610" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1180" cy="610" r="3.6" fill="#111"/>
+<path d="M1180 820 L1298 820" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1180" cy="820" r="3.6" fill="#111"/>
+<path d="M1180 995 L1298 995" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1180" cy="995" r="3.6" fill="#111"/>
+<rect x="1590" y="550" width="215" height="120" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M1590 560 L1601 567 L1590 574" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="1610" y="574" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" fill="#111">text_lcd_ctrl.v</text>
+<text x="1610" y="602" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">HD44780</text>
+<text x="1610" y="622" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="14" fill="#555">초기화·쓰기</text>
+<path d="M1480 610 L1588 610" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1525" y="602" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">line1, 2</text>
+<line x1="1562" y1="617" x2="1574" y2="603" stroke="#111" stroke-width="1.3"/>
+<text x="1571" y="599" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">128</text>
+<rect x="1590" y="220" width="120" height="80" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<text x="1650.0" y="260.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">7-Segment</text>
+<path d="M1480 260 L1588 260" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1525" y="252" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">com, data</text>
+<line x1="1562" y1="267" x2="1574" y2="253" stroke="#111" stroke-width="1.3"/>
+<text x="1571" y="249" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">8</text>
+<rect x="1590" y="395" width="120" height="80" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<text x="1650.0" y="435.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">TFT LCD</text>
+<path d="M1480 435 L1588 435" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1525" y="427" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">RGB, sync</text>
+<line x1="1562" y1="442" x2="1574" y2="428" stroke="#111" stroke-width="1.3"/>
+<text x="1571" y="424" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">24</text>
+<rect x="1870" y="570" width="110" height="80" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<text x="1925.0" y="610.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Text LCD</text>
+<path d="M1805 610 L1868 610" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1830" y="602" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">data</text>
+<line x1="1846" y1="617" x2="1858" y2="603" stroke="#111" stroke-width="1.3"/>
+<text x="1855" y="599" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">8</text>
+<rect x="1590" y="780" width="120" height="80" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<text x="1650.0" y="809.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Full Color</text>
+<text x="1650.0" y="831.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">LED</text>
+<path d="M1480 820 L1588 820" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1525" y="812" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">rgb</text>
+<line x1="1562" y1="827" x2="1574" y2="813" stroke="#111" stroke-width="1.3"/>
+<text x="1571" y="809" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">3</text>
+<rect x="1590" y="925" width="150" height="56" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<text x="1665.0" y="953.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Piezo</text>
+<path d="M1480 953 L1588 953" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1530" y="945" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">piezo</text>
+<rect x="1590" y="1005" width="150" height="66" fill="#fff" stroke="#1565c0" stroke-width="2.2"/>
+<text x="1665.0" y="1027.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">Vibration</text>
+<text x="1665.0" y="1049.0" text-anchor="middle" dominant-baseline="central" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="17" fill="#111">motor</text>
+<path d="M1480 1038 L1588 1038" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1530" y="1030" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#222">motor</text>
+<text x="345" y="1140" text-anchor="middle" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="34" fill="#666">입력</text>
+<text x="960" y="1140" text-anchor="middle" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="34" fill="#666">판정</text>
+<text x="1620" y="1140" text-anchor="middle" font-family="'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="34" fill="#666">출력</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNTg2YWEwZS05ZDUxLTQxMWUtODVmOC04NzA3YjJiMGVjYTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKCWlEzPxiXfbk/kMNSEk+wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZDVmY2Q2Ni05ZDU0LTQ3ZTUtODljZC04MDViZmQ5ZDU0ZTFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoXpLCO+t/JZG38qSfVk0y9gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMjYJOAlybKNGmGHnfqLDHkRjBX86MSeojaU05HnRbMakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFm1tYh6s1WONmCwHvSz/iQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIM6ldgF8BpCtgPeTbWueEokLSym/XhZsNaQQdEDsm3vmZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVkQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ1ODZhYTBlLTlkNTEtNDExZS04NWY4LTg3MDdiMmIwZWNhMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhkYzAwZGI2LWEwOGYtNGJhMi1hYWNmLWViMWZlZGNkODkzMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAyNgk4CXJso0aYYed+osMeRGMFfzoxJ6iNpTTkedFsxqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg37VcjzFp6OqxqxAjF2WAtGI+2f5xDy0I1VKvIQ3nAwuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg08PY6FOkBdu/ch8oMJbZXeF8ubtMlCRVwMyzoMbMRrd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQD/IgpUPO/aGeWXtYeKO6jiPxXu0b1D+X8GQ7u36DpQRnbLSYqOlacvBsZVK5p/AKVCKotQV1T07NsbKTXW+t00=</c2pa:manifest></metadata></svg>
