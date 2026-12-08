@@ -32,7 +32,7 @@ module main_fsm #(
         clear <= 1'b0;
         done  <= 1'b0;
         sec_tick <= 1'b0;
-        // 어느 상태에서든 RESET을 START나 타이머보다 먼저 처리한다.
+        // 리셋 우선 처리
         if (reset) begin
             state    <= S_WAIT;
             sec_left <= 4'd0;
@@ -41,12 +41,12 @@ module main_fsm #(
             S_BASE_RDY: if (start) begin state <= S_BASE; clear <= 1'b1; sec_left <= MEAS_SEC; ms <= 10'd0; end
             S_TEST_RDY: if (start) begin state <= S_TEST; clear <= 1'b1; sec_left <= MEAS_SEC; ms <= 10'd0; end
             S_BASE, S_TEST:
-                // 마지막 sec_tick을 decision이 읽는 클럭까지 TEST를 유지한다.
+                // 마지막 점수 반영까지 TEST 유지
                 if (state == S_TEST && (hit || (sec_tick && sec_left == 4'd0))) begin
                     state <= S_RESULT;
                     done  <= 1'b1;
                 end
-                // 1ms 펄스를 세어 1초마다 남은 시간을 줄이고 sec_tick을 보낸다.
+                // 1ms 누적 및 남은 시간 갱신
                 else if (tick_ms) begin
                     if (ms == MS_PER_SEC - 1) begin
                         ms <= 10'd0;
