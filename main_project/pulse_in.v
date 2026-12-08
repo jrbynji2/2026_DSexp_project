@@ -1,8 +1,7 @@
 `timescale 1ns / 1ps
 // 심박센서 디지털 출력 -> 박동 펄스 + 박동 간격(ms)
 //  - 2FF 동기화 후 상승 엣지를 박동으로 본다
-//    (출력 극성이 반대여도 엣지 사이 간격은 같으므로 BPM에는 영향 없음)
-//  - 직전 박동 후 REFRACT_MS 안의 엣지는 잡음으로 보고 무시 (300ms = 최대 200BPM)
+//  - 직전 박동 후 REFRACT_MS 안의 엣지는 노이즈로 보고 무시 (300ms = 최대 200BPM)
 //  - IDLE_MS 동안 박동이 없으면 idle = 1 (센서 미착용/신호 없음)
 module pulse_in #(
     parameter REFRACT_MS = 300,

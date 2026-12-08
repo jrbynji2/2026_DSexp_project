@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// 단계별 Text LCD 문구 (각 줄 정확히 16글자)
+// 단계별 Text LCD 문구
 module lcd_msg (
     input  wire [2:0]   state,
     input  wire [3:0]   sec_left,
@@ -11,7 +11,7 @@ module lcd_msg (
     output reg  [127:0] line2
 );
     wire [7:0]   tens = (sec_left >= 4'd10) ? "1" : " ";
-    wire [7:0]   ones = "0" + ((sec_left >= 4'd10) ? sec_left - 4'd10 : sec_left);   // MEAS_SEC 15까지
+    wire [7:0]   ones = "0" + ((sec_left >= 4'd10) ? sec_left - 4'd10 : sec_left);
     wire [127:0] time_left = {"TIME LEFT ", tens, ones, "s   "};
 
     always @* begin

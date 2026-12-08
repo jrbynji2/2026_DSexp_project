@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
-// 단계별 Full Color LED 색 (TFT 단계 색 막대에도 같은 값 사용)
-//  기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실)/흰색(데이터 없음), 나머지 꺼짐
+// 단계별 Full Color LED 색
+// 기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실), 나머지 꺼짐
 module rgb_led (
     input  wire [2:0] state,
     input  wire       valid,

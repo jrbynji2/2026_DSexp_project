@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
-// 버튼 -> 눌린 순간 1클럭 펄스 (채터링은 보드 회로가 걸러줌)
+//버튼 감지 모듈
 module btn_pulse #(
-    parameter ACTIVE_HIGH = 1      // 안 눌렀는데 동작하면 0으로 바꿈
+    parameter ACTIVE_HIGH = 1
 )(
     input  wire clk,
     input  wire btn,

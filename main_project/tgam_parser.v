@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// ThinkGear 패킷 파서
+// tgam센서(뇌파센서) 패킷 파서
 // 패킷: [AA][AA][PLENGTH][PAYLOAD...][CHKSUM],  CHKSUM = ~(payload 바이트 합의 하위 8비트)
 // payload = DataRow 반복: [EXCODE(0x55)*][CODE][VLENGTH(CODE>=0x80일 때만)][VALUE]
 // 체크섬이 맞는 패킷의 값만 출력에 반영한다.

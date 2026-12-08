@@ -1,11 +1,11 @@
 `timescale 1ns / 1ps
 // 진행 단계 FSM
-//  ① WAIT     : 센서 연결 대기. 센서가 정상일 때 START -> ②
-//  ② BASE_RDY : 참 질문 준비. START -> ③
+//  ① WAIT     : 센서 연결 대기. 센서가 정상일 때 START버튼-> ②
+//  ② BASE_RDY : 참 질문 준비. START버튼 -> ③
 //  ③ BASE     : 기준 측정 MEAS_SEC초 -> ④
-//  ④ TEST_RDY : 판별 질문 준비. START -> ⑤
+//  ④ TEST_RDY : 판별 질문 준비. START버튼 -> ⑤
 //  ⑤ TEST     : 판별 측정 MEAS_SEC초, 또는 점수가 임계값에 닿으면(hit) 바로 -> ⑥
-//  ⑥ RESULT   : 결과 표시. START -> ④ (같은 기준으로 다음 질문)
+//  ⑥ RESULT   : 결과 표시. START버튼 -> ④ (같은 기준으로 다음 질문)
 //  RESET은 어느 단계에서든 ①로
 module main_fsm #(
     parameter MEAS_SEC   = 15,
@@ -19,7 +19,7 @@ module main_fsm #(
     input  wire       hit,                 // 판정 점수가 임계값에 닿음
     output reg  [2:0] state    = 3'd0,
     output reg  [3:0] sec_left = 4'd0,     // 측정 중 남은 초
-    output reg        clear    = 1'b0,     // 측정 시작 순간 1클럭 (그 구간 누적값 지움)
+    output reg        clear    = 1'b0,     // 측정 시작 순간 1클럭 (데이터 누적 리셋)
     output reg        done     = 1'b0,     // 판별 측정이 끝난 순간 1클럭
     output reg        sec_tick = 1'b0      // 측정 중 1초마다 1클럭
 );

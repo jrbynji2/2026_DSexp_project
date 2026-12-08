@@ -13,7 +13,7 @@ module alert #(
     output reg  piezo = 1'b0,
     output wire motor
 );
-    // 반주기 클럭 수 = CLK_HZ / (2 * 주파수)
+    // 피에조를 위한 계이름별 클럭
     localparam [16:0] BUZZ = CLK_HZ / 440,     // 220Hz
                       C5   = CLK_HZ / 1046,    // 523Hz
                       E5   = CLK_HZ / 1318,    // 659Hz

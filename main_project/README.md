@@ -45,9 +45,9 @@
 
 | 항목 | +1 (거짓 쪽) | −1 (진실 쪽) |
 |---|---|---|
-| BPM | 기준 + `DB_BPM` 초과 | 기준 − `DB_BPM` 미만 |
-| Attention | 기준 + `DB_ATT` 초과 | 기준 − `DB_ATT` 미만 |
-| Meditation | 기준 − `DB_MED` 미만 | 기준 + `DB_MED` 초과 |
+| BPM | 기준 + `MARGIN_BPM` 초과 | 기준 − `MARGIN_BPM` 미만 |
+| Attention | 기준 + `MARGIN_ATT` 초과 | 기준 − `MARGIN_ATT` 미만 |
+| Meditation | 기준 − `MARGIN_MED` 미만 | 기준 + `MARGIN_MED` 초과 |
 
 - 그 사이 값은 0점입니다. 1초에 −3 ~ +3점 움직입니다.
 - Attention·Meditation은 그 순간 전극 접촉이 양호(Poor 0)할 때만 셉니다.
@@ -60,7 +60,7 @@
 
 | 파라미터 | 기본값 | 의미 |
 |---|---|---|
-| `DB_BPM`, `DB_ATT`, `DB_MED` | 3, 5, 5 | 기준 평균에서 이만큼 넘게 벗어나야 점수 ±1 (**임시**, log_test 데이터로 결정) |
+| `MARGIN_BPM`, `MARGIN_ATT`, `MARGIN_MED` | 3, 5, 5 | 기준 평균에서 이만큼 넘게 벗어나야 점수 ±1 (**임시**, log_test 데이터로 결정) |
 | `SCORE_TH` | 12 | 점수가 ±이 값에 닿으면 바로 판정 (**임시**). 12보다 크면 TFT의 LIE/TRUTH 글자가 그래프 칸을 벗어남 |
 | `HR_MIN_MS`, `HR_MAX_MS` | 500, 1200 | 이 범위 밖 박동 간격은 BPM으로 안 씀(박동 놓침·이중 카운트 제거). 화면 BPM은 직전 값 유지 |
 | `MEAS_SEC` | 15 | 측정 시간(초) |

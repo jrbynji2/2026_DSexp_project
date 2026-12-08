@@ -1,10 +1,10 @@
 `timescale 1ns / 1ps
-// 생체신호 거짓말탐지기 최종 top
-//  SW_A = 처음으로, SW_B = START. 단계는 main_fsm 참고
-//  7-Segment: [측정 중 남은 초 2자리] [빈칸 3자리] [Poor Signal 3자리]
-//  LED1 뇌파 패킷 수신 / LED2 박동 / LED3 전극 접촉 양호 / LED4 심박 측정 중 / LED5 START 버튼 눌림
-//  Full Color LED: 기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실)/흰색(데이터 없음)
-//  CLOCK SELECT 스위치 F(50MHz) 전제
+// 거짓말탐지기 최종 top
+// SW_A = 처음으로, SW_B = START
+// 7-Segment: [측정 중 남은 초 2자리] [빈칸 3자리] [Poor Signal 3자리]
+// LED1 뇌파 패킷 수신 / LED2 박동 / LED3 전극 접촉 양호 / LED4 심박 측정 중 / LED5 START 버튼 눌림
+// Full Color LED: 기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실)
+// CLOCK SELECT 스위치 F(50MHz) 전제
 module main_top #(
     parameter CLK_HZ          = 50_000_000,
     parameter CLK_PER_MS      = 50_000,
@@ -12,9 +12,9 @@ module main_top #(
     parameter MS_PER_SEC      = 1000,
     parameter MEAS_SEC        = 15,
     parameter BTN_ACTIVE_HIGH = 1,
-    parameter DB_BPM          = 3,       // 판정: 기준 평균에서 이만큼 넘게 벗어나야 점수 ±1
-    parameter DB_ATT          = 5,
-    parameter DB_MED          = 5,
+    parameter MARGIN_BPM      = 3,       // 판정: 기준 평균에서 이만큼 넘게 벗어나야 점수 ±1
+    parameter MARGIN_ATT      = 5,
+    parameter MARGIN_MED      = 5,
     parameter SCORE_TH        = 12,      // |점수| >= 이 값이면 바로 판정
     parameter HR_MIN_MS       = 500,     // 박동 간격이 이 범위 밖이면 BPM에서 버림 (박동 놓침·이중 카운트)
     parameter HR_MAX_MS       = 1200
@@ -84,7 +84,7 @@ module main_top #(
 
     wire signed [7:0] score;
     wire lie, valid;
-    decision #(.DB_BPM(DB_BPM), .DB_ATT(DB_ATT), .DB_MED(DB_MED), .SCORE_TH(SCORE_TH)) U_DEC (.clk(clk),
+    decision #(.MARGIN_BPM(MARGIN_BPM), .MARGIN_ATT(MARGIN_ATT), .MARGIN_MED(MARGIN_MED), .SCORE_TH(SCORE_TH)) U_DEC (.clk(clk),
         .clear(state == 3'd3), .en(in_test), .sec_tick(sec_tick), .eeg_ok(eeg_ok),
         .bpm(bpm), .att(att), .med(med),
         .b_bpm_sum(bbs), .b_bpm_n(bbn), .b_att_sum(bas), .b_att_n(ban), .b_med_sum(bms), .b_med_n(bmn),
