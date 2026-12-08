@@ -4,8 +4,8 @@
 //  BASE_RDY : 참 질문 준비. START버튼 -> BASE
 //  BASE     : 기준 측정 MEAS_SEC초 -> TEST_RDY
 //  TEST_RDY : 판별 질문 준비. START버튼 -> TEST
-//  TEST     : 판별 측정 MEAS_SEC초, 또는 점수가 임계값에 닿으면(hit) 바로 -> RESULT
-//  RESULT   : 결과 표시. START버튼 -> TEST_RDY 로 다음 질문)
+//  TEST     : MEAS_SEC초의 마지막 점수를 반영하거나 임계값에 닿으면(hit) -> RESULT
+//  RESULT   : 결과 표시. START 버튼 -> TEST_RDY (같은 기준으로 다음 질문)
 //  RESET은 어느 단계에서든 WAIT로
 module main_fsm #(
     parameter MEAS_SEC   = 15,
@@ -32,6 +32,7 @@ module main_fsm #(
         clear <= 1'b0;
         done  <= 1'b0;
         sec_tick <= 1'b0;
+        // 어느 상태에서든 RESET을 START나 타이머보다 먼저 처리한다.
         if (reset) begin
             state    <= S_WAIT;
             sec_left <= 4'd0;
@@ -40,16 +41,18 @@ module main_fsm #(
             S_BASE_RDY: if (start) begin state <= S_BASE; clear <= 1'b1; sec_left <= MEAS_SEC; ms <= 10'd0; end
             S_TEST_RDY: if (start) begin state <= S_TEST; clear <= 1'b1; sec_left <= MEAS_SEC; ms <= 10'd0; end
             S_BASE, S_TEST:
-                if (state == S_TEST && hit) begin state <= S_RESULT; done <= 1'b1; end
+                // 마지막 sec_tick을 decision이 읽는 클럭까지 TEST를 유지한다.
+                if (state == S_TEST && (hit || (sec_tick && sec_left == 4'd0))) begin
+                    state <= S_RESULT;
+                    done  <= 1'b1;
+                end
+                // 1ms 펄스를 세어 1초마다 남은 시간을 줄이고 sec_tick을 보낸다.
                 else if (tick_ms) begin
                     if (ms == MS_PER_SEC - 1) begin
                         ms <= 10'd0;
                         sec_tick <= 1'b1;
                         sec_left <= sec_left - 1'b1;
-                        if (sec_left == 4'd1) begin
-                            if (state == S_BASE) state <= S_TEST_RDY;
-                            else begin state <= S_RESULT; done <= 1'b1; end
-                        end
+                        if (state == S_BASE && sec_left == 4'd1) state <= S_TEST_RDY;
                     end else ms <= ms + 1'b1;
                 end
             S_RESULT:   if (start) state <= S_TEST_RDY;
