@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
-// UART 수신기 (8N1). TGAM1 기본 설정: 57600 baud
+//TGAM 신호 수신
 module uart_rx #(
-    parameter CLK_HZ = 50_000_000,   // CLOCK SELECT 스위치 F = 50MHz
+    parameter CLK_HZ = 50_000_000,   // 공통 클럭
     parameter BAUD   = 57600
 )(
     input  wire       clk,

@@ -1,10 +1,10 @@
 `timescale 1ns / 1ps
 // 거짓말탐지기 최종 top
-// SW_A = 처음으로, SW_B = START
+// SW_A = RESET, SW_B = START
 // 7-Segment: [측정 중 남은 초 2자리] [빈칸 3자리] [Poor Signal 3자리]
 // LED1 뇌파 패킷 수신 / LED2 박동 / LED3 전극 접촉 양호 / LED4 심박 측정 중 / LED5 START 버튼 눌림
 // Full Color LED: 기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실)
-// CLOCK SELECT 스위치 F(50MHz) 전제
+// CLOCK SELECT 스위치를 50MHz로 두어 공통 클럭으로 사용 (각 모듈에서 50MHz를 변주하여 활용중)
 module main_top #(
     parameter CLK_HZ          = 50_000_000,
     parameter CLK_PER_MS      = 50_000,
@@ -41,12 +41,12 @@ module main_top #(
     wire tick_ms;
     tick_gen #(.CLK_PER_MS(CLK_PER_MS)) U_TICK (.clk(clk), .tick_ms(tick_ms));
 
-    // ---- 버튼 ----
+    // 버튼
     wire start_p, reset_p, start_held, reset_held;
     btn_pulse #(.ACTIVE_HIGH(BTN_ACTIVE_HIGH)) U_BS (.clk(clk), .btn(btn_start), .pressed(start_held), .pulse(start_p));
     btn_pulse #(.ACTIVE_HIGH(BTN_ACTIVE_HIGH)) U_BR (.clk(clk), .btn(btn_reset), .pressed(reset_held), .pulse(reset_p));
 
-    // ---- 뇌파 ----
+    // 뇌파
     wire [7:0] rx_data, poor, att, med;
     wire       rx_valid, pkt_ok, pkt_err, new_esense;
     uart_rx #(.CLK_HZ(CLK_HZ), .BAUD(57600)) U_RX (.clk(clk), .rx(tgam_tx), .data(rx_data), .valid(rx_valid));
@@ -54,7 +54,7 @@ module main_top #(
         .poor_signal(poor), .attention(att), .meditation(med), .new_esense(new_esense),
         .pkt_ok(pkt_ok), .pkt_err(pkt_err));
 
-    // ---- 심박 ----
+    // 심박
     wire        level, beat, idle, bpm_new;
     wire [11:0] interval_ms;
     wire [7:0]  bpm;
@@ -65,7 +65,7 @@ module main_top #(
     wire eeg_ok = (poor == 8'd0);
     wire hr_ok  = (bpm != 8'd0);
 
-    // ---- 단계 ----
+    // FSM
     wire [2:0] state;
     wire [3:0] sec_left;
     wire       clear, done, sec_tick, hit;
@@ -75,7 +75,7 @@ module main_top #(
 
     wire in_base = (state == 3'd2), in_test = (state == 3'd4);
 
-    // ---- 기준 평균 누적 + 줄다리기 판정 ----
+    // 기준 평균 누적 + 판정
     wire [15:0] bbs, bas, bms;
     wire [7:0]  bbn, ban, bmn;
     feature_accum U_ACC_B (.clk(clk), .clear(clear && in_base), .en(in_base),
@@ -96,12 +96,12 @@ module main_top #(
     alert #(.CLK_HZ(CLK_HZ)) U_ALERT (.clk(clk), .tick_ms(tick_ms), .go(done_d[1] && valid),
         .lie(lie), .piezo(piezo), .motor(motor));
 
-    // ---- Full Color LED ----
+    // Full Color LED
     wire [2:0] rgb;
     rgb_led U_RGB (.state(state), .valid(valid), .lie(lie), .rgb(rgb));
     assign {rgb_r, rgb_g, rgb_b} = rgb;
 
-    // ---- LED (짧은 펄스는 100ms 동안 켜 둠) ----
+    // LED (보드 테스트 디버깅용, 작동 확인 후 제거 예정)
     reg [6:0] hold_pkt = 7'd0, hold_beat = 7'd0;
     always @(posedge clk) begin
         if (pkt_ok) hold_pkt <= 7'd100;
@@ -111,7 +111,7 @@ module main_top #(
     end
     assign led = {start_held, hr_ok, eeg_ok, hold_beat != 0, hold_pkt != 0};
 
-    // ---- 7-Segment ----
+    // 7Segment
     function [11:0] bcd3(input [7:0] v);
         integer i; reg [19:0] t;
         begin

@@ -1,10 +1,10 @@
 `timescale 1ns / 1ps
-// 16x2 Text LCD (HD44780 호환, 8비트 쓰기 전용)
+// 16x2 Text LCD 
 //  전원 후 50ms 대기 -> 초기화 명령 6개(각 5ms 대기) -> 두 줄 32글자를 계속 다시 씀
-//  글자 하나 = RS/DATA 세팅 1us -> E High 1us -> E Low 후 100us 대기 (명령 처리 시간 37us보다 넉넉히)
-//  화면을 지우지 않고 덮어쓰므로 깜빡임 없음. 한 번 다 쓰는 데 약 3.5ms
+//  글자 하나 = RS/DATA 세팅 1us -> E High 1us -> E Low 후 100us 대기
+
 module text_lcd_ctrl #(
-    parameter CLK_PER_US = 50              // 50MHz. 시뮬레이션에서 줄여 씀
+    parameter CLK_PER_US = 50 // 50MHz를 모듈 공통 클락으로 함
 )(
     input  wire         clk,
     input  wire [127:0] line1,             // ASCII 16글자, [127:120]이 맨 왼쪽
@@ -17,7 +17,7 @@ module text_lcd_ctrl #(
     assign lcd_rw = 1'b0;                  // 쓰기만 함
 
     localparam T_PWR  = 50_000 * CLK_PER_US,   // 50ms
-               T_INIT = 5_000  * CLK_PER_US,   // 5ms (clear 1.52ms 포함 여유)
+               T_INIT = 5_000  * CLK_PER_US,   // 5ms
                T_CHAR = 100    * CLK_PER_US,   // 100us
                T_1US  = CLK_PER_US;
     localparam P_SETUP = 2'd0, P_HIGH = 2'd1, P_WAIT = 2'd2;
@@ -47,7 +47,7 @@ module text_lcd_ctrl #(
             P_WAIT:  begin {lcd_rs, lcd_data} <= op(idx); ph <= P_SETUP; cnt <= T_1US; end
             P_SETUP: begin lcd_e <= 1'b1; ph <= P_HIGH; cnt <= T_1US; end
             P_HIGH:  begin
-                lcd_e <= 1'b0;                   // 떨어지는 엣지에서 LCD가 읽음
+                lcd_e <= 1'b0;
                 ph    <= P_WAIT;
                 cnt   <= (idx < 6'd6) ? T_INIT : T_CHAR;
                 idx   <= (idx == 6'd39) ? 6'd6 : idx + 1'b1;

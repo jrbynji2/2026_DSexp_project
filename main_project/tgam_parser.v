@@ -23,7 +23,7 @@ module tgam_parser (
     reg [7:0] sum    = 8'd0;
     reg [7:0] code   = 8'd0;
     reg [7:0] vlen   = 8'd0;
-    reg       excode = 1'b0;   // EXCODE가 붙은 행은 무시 (TGAM1 기본 출력에는 없음)
+    reg       excode = 1'b0;
 
     // 이번 패킷에서 받은 값 (체크섬 확인 전 임시 저장)
     reg [7:0] t_poor = 8'd0, t_att = 8'd0, t_med = 8'd0;
@@ -67,11 +67,13 @@ module tgam_parser (
                             row  <= (rx_data == 8'd0) ? R_CODE : R_VAL;
                         end
                         R_VAL: begin
-                            if (!excode) case (code)
+                            if (!excode) case (code) 
+                            // 8'h02 poor, 8'h04 att, 8'h05 med, 8'h80 raw, 8'h81 eeg_power,
                                 8'h02: begin t_poor <= rx_data; f_poor <= 1'b1; end
                                 8'h04: begin t_att  <= rx_data; f_att  <= 1'b1; end
                                 8'h05: begin t_med  <= rx_data; f_med  <= 1'b1; end
-                                default: ;  // 0x80 Raw, 0x83 EEG Power 등은 건너뜀
+                                default: ;  
+                                
                             endcase
                             vlen <= vlen - 1'b1;
                             if (vlen == 8'd1) begin row <= R_CODE; excode <= 1'b0; end

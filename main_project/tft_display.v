@@ -4,10 +4,10 @@
 //  y  40~239 : 판정 점수 그래프 (가로 x 25~774 = 판별 측정 시간, 750칸. 세로 = 점수, 위 LIE / 아래 TRUTH,
 //              점수 1 = 5px(±19까지 보임). 0~±임계 사이를 어두운 빨강/초록으로 채움, 임계 점선, 노란 계단선, 현재 시각 세로선)
 //  y 270~379 : 최근 100초 Attention(하늘색)/Meditation(초록) 막대
-//  y 400~469 : 숫자 BPM(빨강) / Attention(하늘색) / Meditation(초록), 각 숫자 오른쪽 아래에 이름표 BPM/ATT/MED,
+//  y 400~469 : 숫자 BPM(빨강) / Attention(하늘색) / Meditation(초록)
 //              오른쪽 끝 위 = 박동 표시
 // 픽셀 클럭 25MHz (50MHz 2분주). 타이밍은 800x480 패널 일반값: 1줄 1056, 1화면 525줄
-// shortcut: 25MHz가 패널 최소값보다 낮아 화면이 안 나오면 50MHz 직접 출력으로 바꿔 볼 것
+
 module tft_display #(
     parameter MEAS_SEC   = 15,
     parameter MS_PER_SEC = 1000,
@@ -35,7 +35,7 @@ module tft_display #(
 );
     assign disp_en = 1'b1;
 
-    // ---------------- 점수 기록: COL_MS마다 1칸, 750칸 (15초면 20ms) ----------------
+    // 점수 기록: COL_MS마다 1칸, 750칸 (15초 기준 20ms)
     localparam COLS   = 750;
     localparam COL_MS = (MEAS_SEC * MS_PER_SEC) / COLS;
     localparam CPS    = COLS / MEAS_SEC;          // 1초 눈금 간격(칸)
@@ -58,7 +58,7 @@ module tft_display #(
             end else g_ms <= g_ms + 1'b1;
         end
 
-    // ---------------- Attention/Meditation 기록: 1초마다 1칸, 100칸 ----------------
+    // Attention/Meditation 버퍼: 1초마다 1칸, 최대 100칸
     reg  [15:0] hist_mem [0:99];           // {att, med}
     reg  [6:0]  hist_wp = 7'd0;
     initial for (i = 0; i < 100; i = i + 1) hist_mem[i] = 16'd0;
@@ -68,7 +68,7 @@ module tft_display #(
             hist_wp <= (hist_wp == 7'd99) ? 7'd0 : hist_wp + 1'b1;
         end
 
-    // ---------------- 타이밍 (pix_en마다 1픽셀) ----------------
+    // 타이밍 (pix_en마다 1픽셀)
     // 1줄: hsync 20 -> 뒤 여백 26 -> 화면 800 -> 앞 여백 210  (hsync 시작부터 화면까지 46)
     // 1화면: vsync 10 -> 뒤 여백 13 -> 화면 480 -> 앞 여백 22  (vsync 시작부터 화면까지 23)
     reg        pix_en = 1'b0;
@@ -85,7 +85,7 @@ module tft_display #(
         end
     end
 
-    // 단계 A (조합): 좌표, 메모리 읽기 주소
+    // 좌표, 메모리 읽기 주소
     wire [10:0] xa  = hc - 11'd46;
     wire [9:0]  ya  = vc - 10'd23;
     wire        dea = (hc >= 11'd46) && (hc < 11'd846) && (vc >= 10'd23) && (vc < 10'd503);
@@ -96,12 +96,12 @@ module tft_display #(
     wire [7:0]  ha_sum = hist_wp + xr[9:3];                     // 8픽셀 = 1칸
     wire [6:0]  ha  = (ha_sum >= 8'd100) ? ha_sum - 8'd100 : ha_sum;
 
-    // 단계 B (레지스터): 좌표 지연 + 메모리 읽기
+    // 좌표 지연 + 메모리 읽기
     reg [9:0]  xb = 10'd0, yb = 10'd0;
     reg        deb = 1'b0, hsb = 1'b1, vsb = 1'b1;
     reg [7:0]  g_q = 8'd100, g_prev = 8'd100;
     reg        gvis = 1'b0, gfirst = 1'b0, gnow = 1'b0, gin_b = 1'b0;
-    reg [7:0]  tc = 8'd0;                      // 1초 눈금용: 칸 번호를 CPS로 나눈 나머지
+    reg [7:0]  tc = 8'd0;                      // 1초 눈금용: 칸 번호 % CPS
     reg [15:0] hist_q = 16'd0;
     always @(posedge clk)
         if (pix_en) begin
@@ -109,7 +109,7 @@ module tft_display #(
             hsb <= ~(hc < 11'd20);
             vsb <= ~(vc < 10'd10);
             g_q      <= g_mem[ga];
-            g_prev   <= g_q;                   // 바로 왼쪽 칸 -> 두 점을 세로선으로 이음 (계단)
+            g_prev   <= g_q;                   // 바로 왼쪽 칸과 이어지도록
             gin_b    <= g_in;
             gvis     <= g_in && (gx[9:0] < g_cnt);
             gfirst   <= (gx[9:0] == 10'd0);
@@ -118,8 +118,8 @@ module tft_display #(
             hist_q   <= hist_mem[ha];
         end
 
-    // ---------------- 그리기 ----------------
-    function [11:0] bcd3(input [7:0] v);       // double dabble
+    // 그리기
+    function [11:0] bcd3(input [7:0] v); 
         integer k; reg [19:0] t;
         begin
             t = {12'd0, v};
@@ -133,7 +133,7 @@ module tft_display #(
         end
     endfunction
 
-    // 40x70 칸 안의 7-세그먼트 숫자 한 자리, 두께 8px. d = 4'hF면 빈칸
+    // 40x70 칸 안의 7seg 숫자 한 자리, 두께 8px. d = 4'hF면 빈칸
     function seg_px(input [3:0] d, input [5:0] lx, input [6:0] ly);
         reg [6:0] s;                           // {A,B,C,D,E,F,G}
         begin
@@ -249,7 +249,7 @@ module tft_display #(
         end
     end
 
-    // 단계 C (레지스터): 출력
+    // 출력
     always @(posedge clk)
         if (pix_en) begin
             den   <= deb;
