@@ -40,6 +40,7 @@ module alert #(
     wire [9:0]  dur  = n[9:0];
 
     always @(posedge clk) begin
+        // 음 재생 순서 및 길이 제어
         if (go) begin
             playing <= 1'b1; mode <= lie; step <= 3'd0; ms <= 10'd0;
         end else if (playing) begin
@@ -50,6 +51,7 @@ module alert #(
             end
         end
 
+        // 반주기마다 피에조 출력 반전
         if (playing && half != 17'd0) begin
             if (pc >= half - 1'b1) begin pc <= 17'd0; piezo <= ~piezo; end
             else pc <= pc + 1'b1;

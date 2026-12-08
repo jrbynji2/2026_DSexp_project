@@ -67,12 +67,12 @@ module tgam_parser (
                             row  <= (rx_data == 8'd0) ? R_CODE : R_VAL;
                         end
                         R_VAL: begin
+                            // Poor Signal·Attention·Meditation 임시 저장
                             if (!excode) case (code) 
-                            // 8'h02 poor, 8'h04 att, 8'h05 med, 8'h80 raw, 8'h81 eeg_power,
                                 8'h02: begin t_poor <= rx_data; f_poor <= 1'b1; end
                                 8'h04: begin t_att  <= rx_data; f_att  <= 1'b1; end
                                 8'h05: begin t_med  <= rx_data; f_med  <= 1'b1; end
-                                default: ;  
+                                default: ;  // RAW(0x80)·ASIC EEG Power(0x83) 건너뛰기
                                 
                             endcase
                             vlen <= vlen - 1'b1;

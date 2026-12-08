@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-//TGAM 신호 수신
+// TGAM UART 수신 (57600 baud, 8N1)
 module uart_rx #(
     parameter CLK_HZ = 50_000_000,   // 공통 클럭
     parameter BAUD   = 57600

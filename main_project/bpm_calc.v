@@ -34,6 +34,7 @@ module bpm_calc #(
                 busy <= 1'b1;
             end
         end else if (busy) begin
+            // 반복 뺄셈을 통한 정수 BPM 계산
             if (rem >= d) begin rem <= rem - d; q <= q + 1'b1; end
             else begin bpm <= q; busy <= 1'b0; done <= 1'b1; end
         end

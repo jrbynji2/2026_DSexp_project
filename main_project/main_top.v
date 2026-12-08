@@ -3,7 +3,8 @@
 // SW_A = RESET, SW_B = START
 // 7-Segment: [측정 중 남은 초 2자리] [빈칸 3자리] [Poor Signal 3자리]
 // LED1 뇌파 패킷 수신 / LED2 박동 / LED3 전극 접촉 양호 / LED4 심박 측정 중 / LED5 START 버튼 눌림
-// Full Color LED: 기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실)
+// Full Color LED: 기준 측정 파랑, 판별 측정 노랑
+// 결과 표시: 거짓 빨강, 진실 초록, 기준 데이터 없음 흰색
 // CLOCK SELECT 스위치를 50MHz로 두어 공통 클럭으로 사용 (각 모듈에서 50MHz를 변주하여 활용중)
 module main_top #(
     parameter CLK_HZ          = 50_000_000,
@@ -75,7 +76,7 @@ module main_top #(
 
     wire in_base = (state == 3'd2), in_test = (state == 3'd4);
 
-    // 기준 평균 누적 + 판정
+    // 기준 측정값의 합과 샘플 수 누적
     wire [15:0] bbs, bas, bms;
     wire [7:0]  bbn, ban, bmn;
     feature_accum U_ACC_B (.clk(clk), .clear(clear && in_base), .en(in_base),
@@ -101,7 +102,7 @@ module main_top #(
     rgb_led U_RGB (.state(state), .valid(valid), .lie(lie), .rgb(rgb));
     assign {rgb_r, rgb_g, rgb_b} = rgb;
 
-    // LED (보드 테스트 디버깅용, 작동 확인 후 제거 예정)
+    // 정상 EEG 패킷·박동 표시용 LED 100ms 유지
     reg [6:0] hold_pkt = 7'd0, hold_beat = 7'd0;
     always @(posedge clk) begin
         if (pkt_ok) hold_pkt <= 7'd100;
@@ -112,6 +113,7 @@ module main_top #(
     assign led = {start_held, hr_ok, eeg_ok, hold_beat != 0, hold_pkt != 0};
 
     // 7Segment
+    // 8비트 정수의 3자리 BCD 변환 (Double Dabble)
     function [11:0] bcd3(input [7:0] v);
         integer i; reg [19:0] t;
         begin

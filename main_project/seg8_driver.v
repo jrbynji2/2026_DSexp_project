@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 // 7-Segment 8자리 표시
-// 5주차 코드와 같은 방식
+// 8자리 순차 스캔 및 선택 자리 LOW 구동
 module seg8_driver (
     input  wire        clk,
     input  wire [31:0] digits,
