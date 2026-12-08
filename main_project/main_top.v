@@ -102,7 +102,7 @@ module main_top #(
     rgb_led U_RGB (.state(state), .valid(valid), .lie(lie), .rgb(rgb));
     assign {rgb_r, rgb_g, rgb_b} = rgb;
 
-    // 정상 EEG 패킷·박동 표시용 LED 100ms 유지
+    // LED (보드 테스트 디버깅용, 작동 확인 후 제거 예정)
     reg [6:0] hold_pkt = 7'd0, hold_beat = 7'd0;
     always @(posedge clk) begin
         if (pkt_ok) hold_pkt <= 7'd100;

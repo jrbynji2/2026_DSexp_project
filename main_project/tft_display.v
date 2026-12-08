@@ -3,7 +3,7 @@
 //  y   0~ 29 : 단계 색 막대 (RGB LED와 같은 색)
 //  y  40~239 : 판정 점수 그래프 (가로 x 25~774 = 판별 측정 시간, 750칸. 세로 = 점수, 위 LIE / 아래 TRUTH,
 //              점수 1 = 5px(±19까지 보임). 0~±임계 사이를 어두운 빨강/초록으로 채움, 임계 점선, 노란 계단선, 현재 시각 세로선)
-//  y 270~379 : 최근 eSense 샘플 최대 100개의 Attention(하늘색)/Meditation(초록) 막대
+//  y 270~379 : 최근 100개 Attention(하늘색)/Meditation(초록) 샘플 막대
 //  y 400~469 : 숫자 BPM(빨강) / Attention(하늘색) / Meditation(초록)
 //              오른쪽 끝 위 = 박동 표시
 // 픽셀 클럭 25MHz (50MHz 2분주). 타이밍은 800x480 패널 일반값: 1줄 1056, 1화면 525줄
@@ -58,7 +58,7 @@ module tft_display #(
             end else g_ms <= g_ms + 1'b1;
         end
 
-    // 최근 eSense 샘플 최대 100개 순환 저장
+    // 최근 ATT, MED 샘플 최대 100개 순환 저장
     reg  [15:0] hist_mem [0:99];           // {att, med}
     reg  [6:0]  hist_wp = 7'd0;
     initial for (i = 0; i < 100; i = i + 1) hist_mem[i] = 16'd0;
