@@ -1,7 +1,8 @@
 `timescale 1ns / 1ps
 // main_top 시뮬레이션 (시간 축소: 1ms = 10us, 측정 4초)
-//  1) 기준 60BPM -> 판별 100BPM : 거짓 판정, 진동/소리
-//  2) 같은 기준으로 판별 60BPM  : 진실 판정
+//  1) 기준 60BPM -> 판별 100BPM : 1초마다 +1, SCORE_TH(3)에 닿아 측정 4초 전에 거짓 판정, 진동/소리
+//  2) 같은 기준으로 판별 60BPM  : 점수 0으로 4초 끝까지 -> 진실 판정
+//     (raw 패킷도 섞어 보내 파서가 건너뛰는지 확인)
 //  3) Text LCD에 실제로 써진 1줄 글자, TFT 한 화면의 픽셀 수 확인
 module tb_main;
     reg clk = 0;
@@ -12,7 +13,7 @@ module tb_main;
     wire [7:0] seg_com, seg_data, lcd_data, tft_r, tft_g, tft_b;
     wire lcd_e, lcd_rs, lcd_rw, tft_dclk, tft_den, tft_hsync, tft_vsync, tft_disp_en;
 
-    main_top #(.CLK_PER_MS(500), .CLK_PER_US(1), .MEAS_SEC(4)) U (
+    main_top #(.CLK_PER_MS(500), .CLK_PER_US(1), .MEAS_SEC(4), .SCORE_TH(3)) U (
         .clk(clk), .tgam_tx(tgam_tx), .hr_sig(hr_sig), .hr_vcc(hr_vcc),
         .btn_reset(btn_reset), .btn_start(btn_start), .led(led),
         .rgb_r(rgb_r), .rgb_g(rgb_g), .rgb_b(rgb_b), .motor(motor), .piezo(piezo),
@@ -80,6 +81,7 @@ module tb_main;
     endtask
 
     integer piezo_edges = 0;
+    time    t_start = 0;
     always @(posedge piezo) piezo_edges = piezo_edges + 1;
 
     initial begin
@@ -89,15 +91,17 @@ module tb_main;
         press_start;  check(U.state == 1, "WAIT -> BASE_RDY");
         press_start;  check(U.state == 2, "BASE_RDY -> BASE");
         wait (U.state == 3);
-        $display("base: bpm_sum=%0d n=%0d med_sum=%0d n=%0d", U.bbs, U.bbn, U.bms, U.bmn);
+        $display("base: bpm_sum=%0d n=%0d att_sum=%0d n=%0d med_sum=%0d n=%0d", U.bbs, U.bbn, U.bas, U.ban, U.bms, U.bmn);
 
         // 판별 질문: 심박 상승
         hr_per = 600;
         #(2000 * MS);
         press_start;  check(U.state == 4, "TEST_RDY -> TEST");
+        t_start = $time;
         wait (U.state == 5);
         #(1 * MS);
-        $display("test: bpm_sum=%0d n=%0d med_sum=%0d n=%0d", U.tbs, U.tbn, U.tms, U.tmn);
+        $display("test: score=%0d after %0d ms", U.score, ($time - t_start) / MS);
+        check(U.score >= 3 && ($time - t_start) < 3500 * MS, "score hit TH -> early result");
         check(U.valid && U.lie, "100BPM vs 60BPM -> lie");
         check(motor, "motor on");
         check({rgb_r, rgb_g, rgb_b} == 3'b100, "RGB red");
@@ -109,13 +113,20 @@ module tb_main;
         press_start;  check(U.state == 3, "RESULT -> TEST_RDY");
         hr_per = 1000;
         #(3000 * MS);
-        press_start;
+        press_start;  t_start = $time;
         wait (U.state == 5);
         #(1 * MS);
+        $display("test: score=%0d after %0d ms", U.score, ($time - t_start) / MS);
+        check(U.score == 0 && ($time - t_start) >= 4000 * MS, "score 0 -> full 4s");
         check(U.valid && !U.lie, "60BPM vs 60BPM -> truth");
         check({rgb_r, rgb_g, rgb_b} == 3'b010, "RGB green");
         #(100 * MS);
         check(lcd_line1 == "TRUTH           ", "LCD shows TRUTH");
+
+        // 범위 밖 박동 간격은 버림: BPM 60 유지
+        hr_per = 1400;  #(3000 * MS);  check(U.bpm == 60, "1400ms (missed beat) ignored");
+        hr_per = 400;   #(2000 * MS);  check(U.bpm == 60, "400ms (double count) ignored");
+        hr_per = 1000;
 
         btn_reset = 1; #2000; btn_reset = 0; #2000;
         check(U.state == 0, "SW_A -> WAIT");

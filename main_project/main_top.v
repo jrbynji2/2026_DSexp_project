@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 // 생체신호 거짓말탐지기 최종 top
 //  SW_A = 처음으로, SW_B = START. 단계는 main_fsm 참고
-//  7-Segment: [Attention 3자리] [측정 중 남은 초 2자리] [BPM 3자리]
+//  7-Segment: [측정 중 남은 초 2자리] [빈칸 3자리] [Poor Signal 3자리]
 //  LED1 뇌파 패킷 수신 / LED2 박동 / LED3 전극 접촉 양호 / LED4 심박 측정 중 / LED5 START 버튼 눌림
 //  Full Color LED: 기준 측정 파랑, 판별 측정 노랑, 결과 빨강(거짓)/초록(진실)/흰색(데이터 없음)
 //  CLOCK SELECT 스위치 F(50MHz) 전제
@@ -10,10 +10,14 @@ module main_top #(
     parameter CLK_PER_MS      = 50_000,
     parameter CLK_PER_US      = 50,
     parameter MS_PER_SEC      = 1000,
-    parameter MEAS_SEC        = 10,
+    parameter MEAS_SEC        = 15,
     parameter BTN_ACTIVE_HIGH = 1,
-    parameter TH_BPM          = 5,
-    parameter TH_MED          = 10
+    parameter DB_BPM          = 3,       // 판정: 기준 평균에서 이만큼 넘게 벗어나야 점수 ±1
+    parameter DB_ATT          = 5,
+    parameter DB_MED          = 5,
+    parameter SCORE_TH        = 12,      // |점수| >= 이 값이면 바로 판정
+    parameter HR_MIN_MS       = 500,     // 박동 간격이 이 범위 밖이면 BPM에서 버림 (박동 놓침·이중 카운트)
+    parameter HR_MAX_MS       = 1200
 )(
     input  wire       clk,
     input  wire       tgam_tx,
@@ -44,12 +48,11 @@ module main_top #(
 
     // ---- 뇌파 ----
     wire [7:0] rx_data, poor, att, med;
-    wire       rx_valid, pkt_ok, pkt_err, new_esense, new_raw;
-    wire signed [15:0] raw;
+    wire       rx_valid, pkt_ok, pkt_err, new_esense;
     uart_rx #(.CLK_HZ(CLK_HZ), .BAUD(57600)) U_RX (.clk(clk), .rx(tgam_tx), .data(rx_data), .valid(rx_valid));
     tgam_parser U_PARSE (.clk(clk), .rx_data(rx_data), .rx_valid(rx_valid),
         .poor_signal(poor), .attention(att), .meditation(med), .new_esense(new_esense),
-        .pkt_ok(pkt_ok), .pkt_err(pkt_err), .raw(raw), .new_raw(new_raw));
+        .pkt_ok(pkt_ok), .pkt_err(pkt_err));
 
     // ---- 심박 ----
     wire        level, beat, idle, bpm_new;
@@ -57,7 +60,7 @@ module main_top #(
     wire [7:0]  bpm;
     pulse_in U_PULSE (.clk(clk), .tick_ms(tick_ms), .sig(hr_sig), .level(level),
                       .beat(beat), .interval_ms(interval_ms), .idle(idle));
-    bpm_calc U_BPM (.clk(clk), .beat(beat), .interval_ms(interval_ms), .idle(idle), .bpm(bpm), .done(bpm_new));
+    bpm_calc #(.MIN_MS(HR_MIN_MS), .MAX_MS(HR_MAX_MS)) U_BPM (.clk(clk), .beat(beat), .interval_ms(interval_ms), .idle(idle), .bpm(bpm), .done(bpm_new));
 
     wire eeg_ok = (poor == 8'd0);
     wire hr_ok  = (bpm != 8'd0);
@@ -65,29 +68,27 @@ module main_top #(
     // ---- 단계 ----
     wire [2:0] state;
     wire [3:0] sec_left;
-    wire       clear, done;
+    wire       clear, done, sec_tick, hit;
     main_fsm #(.MEAS_SEC(MEAS_SEC), .MS_PER_SEC(MS_PER_SEC)) U_FSM (
-        .clk(clk), .tick_ms(tick_ms), .start(start_p), .reset(reset_p), .sensor_ok(eeg_ok && hr_ok),
-        .state(state), .sec_left(sec_left), .clear(clear), .done(done));
+        .clk(clk), .tick_ms(tick_ms), .start(start_p), .reset(reset_p), .sensor_ok(eeg_ok && hr_ok), .hit(hit),
+        .state(state), .sec_left(sec_left), .clear(clear), .done(done), .sec_tick(sec_tick));
 
     wire in_base = (state == 3'd2), in_test = (state == 3'd4);
-    wire med_new = new_esense && eeg_ok;
 
-    // ---- 특징값 누적 + 판정 ----
-    wire [15:0] bbs, bms, tbs, tms;
-    wire [7:0]  bbn, bmn, tbn, tmn;
+    // ---- 기준 평균 누적 + 줄다리기 판정 ----
+    wire [15:0] bbs, bas, bms;
+    wire [7:0]  bbn, ban, bmn;
     feature_accum U_ACC_B (.clk(clk), .clear(clear && in_base), .en(in_base),
-        .bpm_new(bpm_new), .bpm(bpm), .med_new(med_new), .med(med),
-        .bpm_sum(bbs), .bpm_n(bbn), .med_sum(bms), .med_n(bmn));
-    feature_accum U_ACC_T (.clk(clk), .clear(clear && in_test), .en(in_test),
-        .bpm_new(bpm_new), .bpm(bpm), .med_new(med_new), .med(med),
-        .bpm_sum(tbs), .bpm_n(tbn), .med_sum(tms), .med_n(tmn));
+        .bpm_new(bpm_new), .bpm(bpm), .eeg_new(new_esense && eeg_ok), .att(att), .med(med),
+        .bpm_sum(bbs), .bpm_n(bbn), .att_sum(bas), .att_n(ban), .med_sum(bms), .med_n(bmn));
 
+    wire signed [7:0] score;
     wire lie, valid;
-    decision #(.TH_BPM(TH_BPM), .TH_MED(TH_MED)) U_DEC (.clk(clk),
-        .b_bpm_sum(bbs), .b_bpm_n(bbn), .b_med_sum(bms), .b_med_n(bmn),
-        .t_bpm_sum(tbs), .t_bpm_n(tbn), .t_med_sum(tms), .t_med_n(tmn),
-        .lie(lie), .valid(valid));
+    decision #(.DB_BPM(DB_BPM), .DB_ATT(DB_ATT), .DB_MED(DB_MED), .SCORE_TH(SCORE_TH)) U_DEC (.clk(clk),
+        .clear(state == 3'd3), .en(in_test), .sec_tick(sec_tick), .eeg_ok(eeg_ok),
+        .bpm(bpm), .att(att), .med(med),
+        .b_bpm_sum(bbs), .b_bpm_n(bbn), .b_att_sum(bas), .b_att_n(ban), .b_med_sum(bms), .b_med_n(bmn),
+        .score(score), .hit(hit), .lie(lie), .valid(valid));
 
     // 판정 레지스터가 마지막 샘플까지 반영한 뒤 알림 시작
     reg [1:0] done_d = 2'b00;
@@ -126,7 +127,7 @@ module main_top #(
     endfunction
     wire [11:0] sec_bcd = bcd3({4'd0, sec_left});
     wire [7:0]  sec2    = (in_base || in_test) ? sec_bcd[7:0] : 8'hFF;
-    seg8_driver U_SEG (.clk(clk), .digits({bcd3(att), sec2, bcd3(bpm)}), .seg_com(seg_com), .seg_data(seg_data));
+    seg8_driver U_SEG (.clk(clk), .digits({sec2, 12'hFFF, bcd3(poor)}), .seg_com(seg_com), .seg_data(seg_data));
 
     // ---- Text LCD ----
     wire [127:0] line1, line2;
@@ -136,8 +137,9 @@ module main_top #(
         .lcd_e(lcd_e), .lcd_rs(lcd_rs), .lcd_rw(lcd_rw), .lcd_data(lcd_data));
 
     // ---- TFT LCD ----
-    tft_display U_TFT (.clk(clk), .raw(raw), .new_raw(new_raw), .att(att), .med(med),
-        .new_esense(new_esense), .bpm(bpm), .beat_on(hold_beat != 0), .bar_rgb(rgb),
+    tft_display #(.MEAS_SEC(MEAS_SEC), .MS_PER_SEC(MS_PER_SEC), .SCORE_TH(SCORE_TH)) U_TFT (.clk(clk),
+        .tick_ms(tick_ms), .score(score), .g_clear(clear && in_test), .g_en(in_test),
+        .att(att), .med(med), .new_esense(new_esense), .bpm(bpm), .beat_on(hold_beat != 0), .bar_rgb(rgb),
         .dclk(tft_dclk), .den(tft_den), .hsync(tft_hsync), .vsync(tft_vsync), .disp_en(tft_disp_en),
         .R(tft_r), .G(tft_g), .B(tft_b));
 endmodule

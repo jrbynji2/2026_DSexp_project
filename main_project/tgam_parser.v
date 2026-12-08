@@ -12,9 +12,7 @@ module tgam_parser (
     output reg  [7:0] meditation  = 8'd0,    // 0x05: 0~100 (0=계산 불가)
     output reg        new_esense  = 1'b0,    // attention/meditation 갱신 시 1클럭 펄스 (약 1초마다)
     output reg        pkt_ok      = 1'b0,    // 체크섬 통과 패킷마다 1클럭 펄스
-    output reg        pkt_err     = 1'b0,    // 체크섬 오류 패킷마다 1클럭 펄스
-    output reg signed [15:0] raw  = 16'sd0,  // 0x80: Raw 뇌파 (약 512Hz)
-    output reg        new_raw     = 1'b0     // raw 갱신 시 1클럭 펄스
+    output reg        pkt_err     = 1'b0     // 체크섬 오류 패킷마다 1클럭 펄스
 );
     localparam S_SYNC1 = 3'd0, S_SYNC2 = 3'd1, S_LEN = 3'd2, S_PAYLOAD = 3'd3, S_CHK = 3'd4;
     localparam R_CODE = 2'd0, R_VLEN = 2'd1, R_VAL = 2'd2;
@@ -30,14 +28,11 @@ module tgam_parser (
     // 이번 패킷에서 받은 값 (체크섬 확인 전 임시 저장)
     reg [7:0] t_poor = 8'd0, t_att = 8'd0, t_med = 8'd0;
     reg       f_poor = 1'b0, f_att = 1'b0, f_med = 1'b0;
-    reg [15:0] t_raw = 16'd0;
-    reg       f_raw  = 1'b0;
 
     always @(posedge clk) begin
         new_esense <= 1'b0;
         pkt_ok     <= 1'b0;
         pkt_err    <= 1'b0;
-        new_raw    <= 1'b0;
         if (rx_valid) begin
             case (state)
                 S_SYNC1: if (rx_data == 8'hAA) state <= S_SYNC2;
@@ -50,7 +45,7 @@ module tgam_parser (
                         sum    <= 8'd0;
                         row    <= R_CODE;
                         excode <= 1'b0;
-                        {f_poor, f_att, f_med, f_raw} <= 4'b0000;
+                        {f_poor, f_att, f_med} <= 3'b000;
                         state  <= (rx_data == 8'd0) ? S_CHK : S_PAYLOAD;
                     end
                 end
@@ -76,11 +71,7 @@ module tgam_parser (
                                 8'h02: begin t_poor <= rx_data; f_poor <= 1'b1; end
                                 8'h04: begin t_att  <= rx_data; f_att  <= 1'b1; end
                                 8'h05: begin t_med  <= rx_data; f_med  <= 1'b1; end
-                                8'h80: begin                                // 2바이트 big-endian
-                                           t_raw <= {t_raw[7:0], rx_data};
-                                           if (vlen == 8'd1) f_raw <= 1'b1;
-                                       end
-                                default: ;  // 0x83 EEG Power 등은 건너뜀
+                                default: ;  // 0x80 Raw, 0x83 EEG Power 등은 건너뜀
                             endcase
                             vlen <= vlen - 1'b1;
                             if (vlen == 8'd1) begin row <= R_CODE; excode <= 1'b0; end
@@ -94,7 +85,6 @@ module tgam_parser (
                         if (f_att)  attention   <= t_att;
                         if (f_med)  meditation  <= t_med;
                         if (f_att | f_med) new_esense <= 1'b1;
-                        if (f_raw) begin raw <= t_raw; new_raw <= 1'b1; end
                     end else pkt_err <= 1'b1;
                     state <= S_SYNC1;
                 end

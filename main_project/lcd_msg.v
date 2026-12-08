@@ -11,7 +11,7 @@ module lcd_msg (
     output reg  [127:0] line2
 );
     wire [7:0]   tens = (sec_left >= 4'd10) ? "1" : " ";
-    wire [7:0]   ones = (sec_left >= 4'd10) ? "0" : ("0" + sec_left);
+    wire [7:0]   ones = "0" + ((sec_left >= 4'd10) ? sec_left - 4'd10 : sec_left);   // MEAS_SEC 15까지
     wire [127:0] time_left = {"TIME LEFT ", tens, ones, "s   "};
 
     always @* begin
