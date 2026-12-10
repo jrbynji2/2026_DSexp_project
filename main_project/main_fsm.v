@@ -1,4 +1,6 @@
 `timescale 1ns / 1ps
+//전체 진행 state 컨트롤 모듈
+
 // 진행 단계 FSM
 //  WAIT     : 센서 연결 대기. 센서가 정상일 때 START버튼-> BASE_RDY
 //  BASE_RDY : 참 질문 준비. START버튼 -> BASE
@@ -42,6 +44,7 @@ module main_fsm #(
             S_TEST_RDY: if (start) begin state <= S_TEST; clear <= 1'b1; sec_left <= MEAS_SEC; ms <= 10'd0; end
             S_BASE, S_TEST:
                 // 마지막 점수 반영까지 TEST 유지
+                // decision에서 sec_tick에 맞춰 점수가 누산되므로, Baseline 측정때보다 1클럭 더 유지시키는 로직
                 if (state == S_TEST && (hit || (sec_tick && sec_left == 4'd0))) begin
                     state <= S_RESULT;
                     done  <= 1'b1;

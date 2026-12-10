@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
-// 단계별 Text LCD 문구
+// 단계별 Text LCD 문구 생성 모듈
+
 module lcd_msg (
     input  wire [2:0]   state,
     input  wire [3:0]   sec_left,

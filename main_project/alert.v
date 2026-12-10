@@ -1,15 +1,16 @@
 `timescale 1ns / 1ps
-// 결과 알림: 피에조 소리 + 진동모터
+// 결과에 맞게 피에조&진동모터를 컨트롤하는 모듈
+
 //  거짓 : 낮은 부저음 3번 + 진동 MOTOR_MS
 //  진실 : 도-미-솔 상승음
-module alert #(
+module alert #( 
     parameter CLK_HZ   = 50_000_000,
     parameter MOTOR_MS = 1500
 )(
     input  wire clk,
     input  wire tick_ms,
-    input  wire go,                // 1클럭: 알림 시작
-    input  wire lie,
+    input  wire go,                 // 1클럭: 알림 시작
+    input  wire lie,                //거짓 신호
     output reg  piezo = 1'b0,
     output wire motor
 );

@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
 // 거짓말탐지기 최종 top
+
 // SW_A = RESET, SW_B = START
 // 7-Segment: [측정 중 남은 초 2자리] [빈칸 3자리] [Poor Signal 3자리]
 // LED1 뇌파 패킷 수신 / LED2 박동 / LED3 전극 접촉 양호 / LED4 심박 측정 중 / LED5 START 버튼 눌림
@@ -102,7 +103,7 @@ module main_top #(
     rgb_led U_RGB (.state(state), .valid(valid), .lie(lie), .rgb(rgb));
     assign {rgb_r, rgb_g, rgb_b} = rgb;
 
-    // LED (보드 테스트 디버깅용, 작동 확인 후 제거 예정)
+    // LED 1부터 순서대로 {뇌파패킷수신, 심장박동펄스, 뇌파양호(poor==0), 심박양호(bpm!=0), start버튼}
     reg [6:0] hold_pkt = 7'd0, hold_beat = 7'd0;
     always @(posedge clk) begin
         if (pkt_ok) hold_pkt <= 7'd100;
@@ -113,7 +114,7 @@ module main_top #(
     assign led = {start_held, hr_ok, eeg_ok, hold_beat != 0, hold_pkt != 0};
 
     // 7Segment
-    // 8비트 정수의 3자리 BCD 변환 (Double Dabble)
+    // 8비트 정수의 3자리 BCD 변환 (shift and add3)
     function [11:0] bcd3(input [7:0] v);
         integer i; reg [19:0] t;
         begin
@@ -131,14 +132,14 @@ module main_top #(
     wire [7:0]  sec2    = (in_base || in_test) ? sec_bcd[7:0] : 8'hFF;
     seg8_driver U_SEG (.clk(clk), .digits({sec2, 12'hFFF, bcd3(poor)}), .seg_com(seg_com), .seg_data(seg_data));
 
-    // ---- Text LCD ----
+    // Text LCD
     wire [127:0] line1, line2;
     lcd_msg U_MSG (.state(state), .sec_left(sec_left), .eeg_ok(eeg_ok), .hr_ok(hr_ok),
                    .valid(valid), .lie(lie), .line1(line1), .line2(line2));
     text_lcd_ctrl #(.CLK_PER_US(CLK_PER_US)) U_LCD (.clk(clk), .line1(line1), .line2(line2),
         .lcd_e(lcd_e), .lcd_rs(lcd_rs), .lcd_rw(lcd_rw), .lcd_data(lcd_data));
 
-    // ---- TFT LCD ----
+    // TFT LCD
     tft_display #(.MEAS_SEC(MEAS_SEC), .MS_PER_SEC(MS_PER_SEC), .SCORE_TH(SCORE_TH)) U_TFT (.clk(clk),
         .tick_ms(tick_ms), .score(score), .g_clear(clear && in_test), .g_en(in_test),
         .att(att), .med(med), .new_esense(new_esense), .bpm(bpm), .beat_on(hold_beat != 0), .bar_rgb(rgb),

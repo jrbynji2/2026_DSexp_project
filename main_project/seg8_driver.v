@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// 7-Segment 8자리 표시
+// 7-Segment 8자리 표시 모듈
 // 8자리 순차 스캔 및 선택 자리 구동 (5주차 실습 코드와 같은 방식)
 module seg8_driver (
     input  wire        clk,

@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
-// 측정 구간 동안 BPM, Attention, Meditation 값의 합과 개수를 모음
+//측정 구간 동안 BPM, Attention, Meditation 값의 합과 개수를 모으는 모듈
 
-module feature_accum (
+module feature_accum ( 
     input  wire        clk,
     input  wire        clear,              // 1클럭: 모두 0으로
     input  wire        en,                 // 측정 중일 때 1

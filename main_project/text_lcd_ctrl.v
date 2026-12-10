@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
-// 16x2 Text LCD 
-//  전원 후 50ms 대기 -> 초기화 명령 6개(각 5ms 대기) -> 두 줄 32글자를 계속 다시 씀
-//  글자 하나 = RS/DATA 세팅 1us -> E High 1us -> E Low 후 100us 대기
+// 16x2 Text LCD 컨트롤 모듈
+// 전원 후 50ms 대기 -> 초기화 명령 6개(각 5ms 대기) -> 두 줄 32글자를 계속 다시 씀
+// 글자 하나 = RS/DATA 세팅 1us -> E High 1us -> E Low 후 100us 대기
 
 module text_lcd_ctrl #(
     parameter CLK_PER_US = 50 // 50MHz를 모듈 공통 클락으로 함
@@ -40,7 +40,8 @@ module text_lcd_ctrl #(
                                                : {1'b1, line2[(39 - i) * 8 +: 8]};
         endcase
     endfunction
-
+    
+    //한 글자마다의 phase, wait -> setup -> high -> lcd가 읽음 -> 다음 wait
     always @(posedge clk) begin
         if (cnt != 0) cnt <= cnt - 1'b1;
         else case (ph)

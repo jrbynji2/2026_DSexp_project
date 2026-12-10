@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// 800x480 TFT LCD 화면 (프레임 버퍼 없이 현재 픽셀 좌표로 색을 바로 계산)
+// 800x480 TFT LCD 화면 컨트롤 모듈
 //  y   0~ 29 : 단계 색 막대 (RGB LED와 같은 색)
 //  y  40~239 : 판정 점수 그래프 (가로 x 25~774 = 판별 측정 시간, 750칸. 세로 = 점수, 위 LIE / 아래 TRUTH,
 //              점수 1 = 5px(±19까지 보임). 0~±임계 사이를 어두운 빨강/초록으로 채움, 임계 점선, 노란 계단선, 현재 시각 세로선)
@@ -119,7 +119,7 @@ module tft_display #(
         end
 
     // 그리기
-    // 8비트 정수의 3자리 BCD 변환 (Double Dabble)
+    // 8비트 정수의 3자리 BCD 변환 (shift and add3)
     function [11:0] bcd3(input [7:0] v); 
         integer k; reg [19:0] t;
         begin

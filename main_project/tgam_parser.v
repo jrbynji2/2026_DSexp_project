@@ -1,8 +1,9 @@
 `timescale 1ns / 1ps
-// tgam센서(뇌파센서) 패킷 파서
+// tgam센서(뇌파센서) 패킷 파서 모듈
 // 패킷: [AA][AA][PLENGTH][PAYLOAD...][CHKSUM],  CHKSUM = ~(payload 바이트 합의 하위 8비트)
-// payload = DataRow 반복: [EXCODE(0x55)*][CODE][VLENGTH(CODE>=0x80일 때만)][VALUE]
-// 체크섬이 맞는 패킷의 값만 출력에 반영한다.
+// payload = 연속된 DataRow: [EXCODE(0x55)*][CODE][VLENGTH(CODE>=0x80일 때만)][VALUE]이 연속
+// 체크섬이 맞는 패킷의 값만 출력에 반영
+
 module tgam_parser (
     input  wire       clk,
     input  wire [7:0] rx_data,
@@ -26,6 +27,7 @@ module tgam_parser (
     reg       excode = 1'b0;
 
     // 이번 패킷에서 받은 값 (체크섬 확인 전 임시 저장)
+    // t에 저장해두고, 유효한 값이면 flag 처리된 값들을 내보냄
     reg [7:0] t_poor = 8'd0, t_att = 8'd0, t_med = 8'd0;
     reg       f_poor = 1'b0, f_att = 1'b0, f_med = 1'b0;
 

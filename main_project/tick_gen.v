@@ -1,5 +1,6 @@
 `timescale 1ns / 1ps
 // 1ms마다 1클럭 펄스 (50MHz 기준 50,000클럭)
+// 공통 클럭을 50MHZ로 사용하기에 ms를 측정해서 펄스를 생성하는 모듈
 module tick_gen #(
     parameter CLK_PER_MS = 50_000
 )(
