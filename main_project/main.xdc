@@ -21,10 +21,10 @@ set_property -dict {PACKAGE_PIN V5   IOSTANDARD LVCMOS33} [get_ports {led[3]}]
 set_property -dict {PACKAGE_PIN V4   IOSTANDARD LVCMOS33} [get_ports {led[2]}]
 set_property -dict {PACKAGE_PIN V1   IOSTANDARD LVCMOS33} [get_ports {led[1]}]
 set_property -dict {PACKAGE_PIN U5   IOSTANDARD LVCMOS33} [get_ports {led[0]}]
-## Full Color LED 1
-set_property -dict {PACKAGE_PIN C2   IOSTANDARD LVCMOS33} [get_ports {rgb_r}]
+## Full Color LED 1 (보드 확인 2026-12-10: 장치.pptx 표와 R·B가 반대라 D1=R, C2=B)
+set_property -dict {PACKAGE_PIN D1   IOSTANDARD LVCMOS33} [get_ports {rgb_r}]
 set_property -dict {PACKAGE_PIN C1   IOSTANDARD LVCMOS33} [get_ports {rgb_g}]
-set_property -dict {PACKAGE_PIN D1   IOSTANDARD LVCMOS33} [get_ports {rgb_b}]
+set_property -dict {PACKAGE_PIN C2   IOSTANDARD LVCMOS33} [get_ports {rgb_b}]
 
 ## 7-Segment
 set_property -dict {PACKAGE_PIN T2   IOSTANDARD LVCMOS33} [get_ports {seg_com[7]}]
